@@ -519,7 +519,7 @@ function showItem(id){
  const h=`<div class="pd-media">${img(i)}<button class="circ pd-close" data-act="close" aria-label="${t("close")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${nav}</div>
  <div class="pd-body"><div class="pd-top"><div><h2 id="pdT">${esc(L(i.name))}</h2><div class="alt">${esc(lang==="ar"?i.name.en:i.name.ar)}</div></div>${i.available?price(i.price):`<span class="tg w">${t("soldout")}</span>`}</div>
  <p class="desc">${esc(L(i.desc))}</p>${i.kcal!=null?`<div class="blk"><h4>${t("kcalT")}</h4><p>${fmt(i.kcal)} ${t("kcal")}</p></div>`:""}
- <div class="blk"><h4>${t("ingredients")}</h4>${i.ingredients?`<p>${esc(L(i.ingredients))}</p>`:`<p class="na">${t("na")}</p>`}</div>
+ ${i.ingredients?`<div class="blk"><h4>${t("ingredients")}</h4><p>${esc(L(i.ingredients))}</p></div>`:""}
  ${i.addons&&i.addons.length?`<div class="blk"><h4>${t("addons")}</h4><p>${i.addons.map(a=>esc(L(a.name))+(a.price!=null?` (+${a.price})`:"")).join(" · ")}</p></div>`:""}
  <div class="blk"><h4>${t("allergens")}</h4>${i.alg&&i.alg.length?`<div class="alg">${i.alg.map(k=>`<span class="al">${ALG[k][0]} ${ALG[k][lang==="ar"?1:2]}</span>`).join("")}</div>`:`<p class="na">${t("algNone")}</p>`}<p class="algn">${t("algNote")}</p></div></div>`;
  const f=`<div class="acts">${D.settings.cartEnabled?`<button class="btn btn-p" data-add="${i.id}" ${i.available?"":"disabled"}>${t("add")}</button>`:""}</div>`;
